@@ -352,8 +352,8 @@ $$('.node').forEach(n=>{const go=()=>{const i=+n.dataset.i;$('#dtxt').textConten
 $$('.big').forEach(b=>{b.innerHTML=b.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ')});
 const pars=$$('[data-par]'),bigs=$$('.big'),h1=$('#cover h1');
 const vids=$$('video[data-auto]');
-new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4}).observe&&vids.forEach(v=>new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!rm?v.play().catch(()=>{}):v.pause()),{threshold:.4}).observe(v));
-$$('.clip,.funnel,.chain').forEach(e=>new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){e.classList.add('in');o.disconnect()}}),{threshold:.2}).observe(e));
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4}).observe&&vids.forEach(v=>new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!rm?v.play().catch(()=>{}):v.pause()),{threshold:.3}).observe(v.closest('.pair')||v.parentElement));
+$$('.clip,.funnel,.chain').forEach(e=>new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){e.classList.add('in');o.disconnect()}}),{rootMargin:'0px 0px -12% 0px'}).observe(e.classList.contains('clip')?e.parentElement:e));
 $$('.up').forEach(e=>new IntersectionObserver((es,o)=>es.forEach(x=>{if(!x.isIntersecting)return;o.disconnect();const v=+e.dataset.v,t=performance.now();const f=n=>{const p=rm?1:Math.min(1,(n-t)/1400),q=1-Math.pow(1-p,3);e.textContent=e.dataset.s+(v*q).toFixed(1)+'%';p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6}).observe(e));
 let tick=false;function frame(){tick=false;const H=innerHeight;
  if(!rm){h1.style.transform='translateY('+Math.min(scrollY,H)*.25+'px)';h1.style.opacity=Math.max(0,1-scrollY/(H*.8));
